@@ -1,148 +1,73 @@
-# GitHub Stats Badges
+# GitHub Flex
 
-Dynamic, customizable GitHub stats badges for your profile README. Built with TypeScript and deployed on Vercel.
+Flex your GitHub stats with customizable SVG badges for your profile. Because your GitHub profile deserves to look as
+good as your code...right?!
 
-## Features
-
-- 📊 **Stats Badge** - Display your GitHub statistics (stars, commits, PRs, issues)
-- 🎨 **Language Stats** - Show your most used programming languages
-- 📦 **Repository Card** - Showcase individual repository stats
-- 🌈 **Multiple Themes** - Choose from 6 beautiful themes
-- ⚡ **Fast & Cached** - Optimized with 4-hour caching
-- 🔧 **Customizable** - Use URL parameters to customize appearance
-
-## Usage
-
-### Stats Badge
-
-Add to your GitHub profile README:
+## 🚀 Quick Start
 
 ```markdown
-![GitHub Stats](https://your-app.vercel.app/api/stats?username=YOUR_USERNAME)
+![Stats](https://your-app.vercel.app/api/stats?username=YOUR_USERNAME&theme=dark)
+![Languages](https://your-app.vercel.app/api/languages?username=YOUR_USERNAME)
+![Repo](https://your-app.vercel.app/api/repo?username=OWNER&repo=REPO_NAME)
 ```
 
-#### Parameters
+## 🔌 Available Endpoints
 
-- `username` (required) - Your GitHub username
-- `theme` - Theme name (default: `default`)
-    - Options: `default`, `dark`, `radical`, `merko`, `gruvbox`, `tokyonight`
-- `hide_border` - Hide the card border (default: `false`)
-- `hide_title` - Hide the title (default: `false`)
+### `/api/stats`
 
-#### Examples
+**Parameters:**
 
-```markdown
-<!-- Dark theme -->
-![GitHub Stats](https://your-app.vercel.app/api/stats?username=YOUR_USERNAME&theme=dark)
+- `username` (required)
+- `theme` - `default`, `dark`, `radical`, `merko`, `gruvbox`, `tokyonight`
+- `hide_border` - `true` or `false`
+- `hide_title` - `true` or `false`
 
-<!-- Tokyo Night theme, no border -->
-![GitHub Stats](https://your-app.vercel.app/api/stats?username=YOUR_USERNAME&theme=tokyonight&hide_border=true)
-```
+### `/api/languages`
 
-### Language Stats Badge
+**Parameters:**
 
-```markdown
-![Top Languages](https://your-app.vercel.app/api/languages?username=YOUR_USERNAME)
-```
+- `username` (required)
+- `theme` - same as above
+- `langs_count` - number (default: 5)
+- `hide_border`, `hide_title`
 
-#### Parameters
+### `/api/repo`
 
-- `username` (required) - Your GitHub username
-- `theme` - Theme name (default: `default`)
-- `langs_count` - Number of languages to show (default: `5`)
-- `hide_border` - Hide the card border (default: `false`)
-- `hide_title` - Hide the title (default: `false`)
+**Parameters:**
 
-#### Examples
+- `username` (required)
+- `repo` (required)
+- `theme`, `hide_border`
 
-```markdown
-<!-- Show top 8 languages with gruvbox theme -->
-![Top Languages](https://your-app.vercel.app/api/languages?username=YOUR_USERNAME&theme=gruvbox&langs_count=8)
-```
-
-### Repository Card
-
-```markdown
-![Repo Card](https://your-app.vercel.app/api/repo?username=YOUR_USERNAME&repo=REPO_NAME)
-```
-
-#### Parameters
-
-- `username` (required) - Repository owner username
-- `repo` (required) - Repository name
-- `theme` - Theme name (default: `default`)
-- `hide_border` - Hide the card border (default: `false`)
-
-#### Examples
-
-```markdown
-<!-- Show a specific repo with dark theme -->
-![Repo Card](https://your-app.vercel.app/api/repo?username=YOUR_USERNAME&repo=your-awesome-project&theme=dark)
-```
-
-## Deployment
-
-### Deploy to Vercel
-
-1. Fork this repository
-2. Create a [Vercel account](https://vercel.com)
-3. Import your forked repository
-4. (Optional) Add a `GITHUB_TOKEN` environment variable for higher rate limits:
-    - Go to [GitHub Settings > Developer settings > Personal access tokens](https://github.com/settings/tokens)
-    - Generate a new token (no scopes needed for public data)
-    - Add it to Vercel as `GITHUB_TOKEN` environment variable
-
-### Local Development
+## 💻 Local Development
 
 ```bash
-# Install dependencies
-npm install
+# Install
+pnpm install
+# or: npm install
 
-# Start development server
-npm run dev
+# Build
+pnpm build
+# or: npm run build
 
-# Visit http://localhost:3000/api/stats?username=YOUR_USERNAME
+# Run with Vercel CLI
+pnpm dev
+# or: npm run dev
+
+# Test without Vercel CLI
+node sandbox/test-stats.js torvalds
+node sandbox/test-languages.js torvalds 8
+node sandbox/test-svg.js torvalds dark
 ```
 
-## Available Themes
+Visit `http://localhost:3000/api/stats?username=torvalds`
 
-- **default** - Clean white theme
-- **dark** - Dark mode friendly
-- **radical** - Pink and cyan
-- **merko** - Green terminal vibes
-- **gruvbox** - Retro warm colors
-- **tokyonight** - Cyberpunk aesthetics
+## ☁️ Deploy to Vercel
 
-## How It Works
+1. Fork this repo
+2. Connect to [Vercel](https://vercel.com)
+3. (Optional) Add `GITHUB_TOKEN` env variable for higher rate limits
 
-This project uses Vercel serverless functions to:
+## 📜 License
 
-1. Fetch data from the GitHub API
-2. Calculate statistics and aggregate data
-3. Generate SVG images dynamically
-4. Return cacheable images that can be embedded in markdown
-
-## Rate Limits
-
-GitHub API has rate limits:
-- **Without token**: 60 requests/hour
-- **With token**: 5,000 requests/hour
-
-For production use, it's recommended to add a `GITHUB_TOKEN` environment variable.
-
-## Contributing
-
-Contributions are welcome! Feel free to:
-
-- Add new badge types
-- Create new themes
-- Improve statistics calculation
-- Fix bugs
-
-## License
-
-MIT
-
-## Inspiration
-
-Inspired by [github-readme-stats](https://github.com/anuraghazra/github-readme-stats)
+This project is licensed under the [MIT License](LICENSE).

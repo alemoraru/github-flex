@@ -1,0 +1,133 @@
+# Sandbox Testing Scripts
+
+This folder contains standalone test scripts to validate the GitHub Flex functionality without deploying to Vercel.
+
+## ⚙️ Prerequisites
+
+1. Build the TypeScript code first:
+   ```bash
+   pnpm build
+   # or: npm run build
+   ```
+
+2. (Optional) Set your GitHub token:
+   ```bash
+   export GITHUB_TOKEN=your_token_here
+   ```
+
+## 🧪 Available Test Scripts
+
+### 1. Test Stats Fetcher
+
+Tests the GitHub stats fetching functionality:
+
+```bash
+node sandbox/test-stats.js [username]
+```
+
+**Examples:**
+
+```bash
+node sandbox/test-stats.js torvalds
+node sandbox/test-stats.js octocat
+```
+
+---
+
+### 2. Test Language Stats
+
+Tests the language statistics fetching:
+
+```bash
+node sandbox/test-languages.js [username] [count]
+```
+
+**Examples:**
+
+```bash
+node sandbox/test-languages.js torvalds
+node sandbox/test-languages.js octocat 8
+```
+
+**Output:**
+
+- Top N languages by bytes
+- Percentage breakdown
+
+---
+
+### 3. Test SVG Generation
+
+Generates actual SVG files that you can open in a browser:
+
+```bash
+node sandbox/test-svg.js [username] [theme]
+```
+
+**Examples:**
+
+```bash
+node sandbox/test-svg.js torvalds dark
+node sandbox/test-svg.js octocat tokyonight
+```
+
+**Available themes:**
+
+- `default` - Clean white theme
+- `dark` - Dark mode friendly
+- `radical` - Pink and cyan
+- `merko` - Green terminal vibes
+- `gruvbox` - Retro warm colors
+- `tokyonight` - Cyberpunk aesthetics
+
+**Output:**
+
+- SVG file saved to `sandbox/output-{username}-{theme}.svg`
+- Open the file in any web browser to view the badge
+
+---
+
+## 🔧 Troubleshooting
+
+### "Cannot find module" error
+
+Make sure you've built the TypeScript code:
+
+```bash
+pnpm build
+# or: npm run build
+```
+
+### Rate limit errors
+
+Set a GitHub token to increase rate limits:
+
+```bash
+export GITHUB_TOKEN=your_token_here
+```
+
+Or create a `.env` file in the project root:
+
+```
+GITHUB_TOKEN=your_token_here
+```
+
+### Module type errors
+
+If you get ES module errors, ensure your `package.json` has `"type": "module"` or rename scripts to `.mjs`.
+
+---
+
+## 🎯 Next Steps
+
+Once you've verified everything works locally with these test scripts, you can:
+
+1. **Run with Vercel CLI** for full endpoint testing:
+   ```bash
+   pnpm dev
+   # or: npm run dev
+   ```
+
+2. **Deploy to Vercel** for production use
+
+3. **Use the badges** in your GitHub profile README
