@@ -3,46 +3,46 @@
  */
 export const themes = {
   default: {
-    bg: '#ffffff',
-    title: '#2f80ed',
-    text: '#434d58',
-    icon: '#4c71f2',
-    border: '#e4e2e2',
+    bg: "#ffffff",
+    title: "#2f80ed",
+    text: "#434d58",
+    icon: "#4c71f2",
+    border: "#e4e2e2",
   },
   dark: {
-    bg: '#151515',
-    title: '#fff',
-    text: '#9f9f9f',
-    icon: '#79ff97',
-    border: '#404040',
+    bg: "#151515",
+    title: "#fff",
+    text: "#9f9f9f",
+    icon: "#79ff97",
+    border: "#404040",
   },
   radical: {
-    bg: '#141321',
-    title: '#fe428e',
-    text: '#a9fef7',
-    icon: '#f8d847',
-    border: '#fe428e',
+    bg: "#141321",
+    title: "#fe428e",
+    text: "#a9fef7",
+    icon: "#f8d847",
+    border: "#fe428e",
   },
   merko: {
-    bg: '#0a0f0d',
-    title: '#abd200',
-    text: '#68b587',
-    icon: '#b7d364',
-    border: '#abd200',
+    bg: "#0a0f0d",
+    title: "#abd200",
+    text: "#68b587",
+    icon: "#b7d364",
+    border: "#abd200",
   },
   gruvbox: {
-    bg: '#282828',
-    title: '#fabd2f',
-    text: '#8ec07c',
-    icon: '#fe8019',
-    border: '#fabd2f',
+    bg: "#282828",
+    title: "#fabd2f",
+    text: "#8ec07c",
+    icon: "#fe8019",
+    border: "#fabd2f",
   },
   tokyonight: {
-    bg: '#1a1b27',
-    title: '#70a5fd',
-    text: '#38bdae',
-    icon: '#bf91f3',
-    border: '#70a5fd',
+    bg: "#1a1b27",
+    title: "#70a5fd",
+    text: "#38bdae",
+    icon: "#bf91f3",
+    border: "#70a5fd",
   },
 };
 
@@ -65,13 +65,13 @@ export function generateCard(content: string, options: CardOptions): string {
     title,
     width = 500,
     height = 200,
-    theme = 'default',
+    theme = "default",
     borderRadius = 4.5,
     hideBorder = false,
   } = options;
 
   const colors = themes[theme];
-  const border = hideBorder ? '' : `stroke="${colors.border}" stroke-width="1"`;
+  const border = hideBorder ? "" : `stroke="${colors.border}" stroke-width="1"`;
 
   return `
     <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"
@@ -108,10 +108,10 @@ export function generateStatItem(
   label: string,
   value: string | number,
   index: number,
-  bold = true
+  bold = true,
 ): string {
   const yOffset = 60 + index * 25;
-  const valueWeight = bold ? '600' : '400';
+  const valueWeight = bold ? "600" : "400";
 
   return `
     <g class="stagger" style="animation-delay: ${index * 150}ms" transform="translate(25, ${yOffset})">
@@ -128,11 +128,11 @@ export function generateStatItem(
  */
 export function escapeXml(text: string): string {
   return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
 }
 
 /**
@@ -144,5 +144,5 @@ export function generateIcon(iconName: string, color: string): string {
     fork: `<path fill="${color}" d="M6 2a2 2 0 100 4 2 2 0 000-4zM2 4a4 4 0 114.5 3.969V9.5a1.5 1.5 0 003 0V6.969A4.002 4.002 0 0118 4a4 4 0 01-7.5 3.969V12.5a3.5 3.5 0 01-7 0V7.969A4.002 4.002 0 012 4z"/>`,
   };
 
-  return icons[iconName] || '';
+  return icons[iconName] || "";
 }

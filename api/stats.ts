@@ -1,17 +1,20 @@
-import { VercelRequest, VercelResponse } from '@vercel/node';
-import { fetchGitHubStats } from '../lib/github';
-import { generateCard, generateStatItem, ThemeName, themes } from '../lib/card';
+import { VercelRequest, VercelResponse } from "@vercel/node";
+import { fetchGitHubStats } from "../lib/github";
+import { generateCard, generateStatItem, ThemeName, themes } from "../lib/card";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  const { username, theme = 'default', hide_border, hide_title } = req.query;
+  const { username, theme = "default", hide_border, hide_title } = req.query;
 
   // Validate username
-  if (!username || typeof username !== 'string') {
-    return res.status(400).json({ error: 'Username is required' });
+  if (!username || typeof username !== "string") {
+    return res.status(400).json({ error: "Username is required" });
   }
 
   // Validate theme
-  const selectedTheme = typeof theme === 'string' && theme in themes ? theme as ThemeName : 'default';
+  const selectedTheme =
+    typeof theme === "string" && theme in themes
+      ? (theme as ThemeName)
+      : "default";
 
   try {
     // Get GitHub token from environment variable (optional but recommended for higher rate limits)
@@ -22,42 +25,42 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // Generate stat items
     const statItems = [
-      generateStatItem('Total Stars', stats.totalStars.toLocaleString(), 0),
-      generateStatItem('Total Commits', stats.totalCommits.toLocaleString(), 1),
-      generateStatItem('Total PRs', stats.totalPRs.toLocaleString(), 2),
-      generateStatItem('Total Issues', stats.totalIssues.toLocaleString(), 3),
-      generateStatItem('Total Repos', stats.contributedTo.toLocaleString(), 4),
-    ].join('');
+      generateStatItem("Total Stars", stats.totalStars.toLocaleString(), 0),
+      generateStatItem("Total Commits", stats.totalCommits.toLocaleString(), 1),
+      generateStatItem("Total PRs", stats.totalPRs.toLocaleString(), 2),
+      generateStatItem("Total Issues", stats.totalIssues.toLocaleString(), 3),
+      generateStatItem("Total Repos", stats.contributedTo.toLocaleString(), 4),
+    ].join("");
 
     // Generate the card
     const svg = generateCard(statItems, {
-      title: hide_title === 'true' ? '' : `${username}'s GitHub Stats`,
+      title: hide_title === "true" ? "" : `${username}'s GitHub Stats`,
       width: 495,
       height: 195,
       theme: selectedTheme,
-      hideBorder: hide_border === 'true',
+      hideBorder: hide_border === "true",
     });
 
     // Set cache headers (cache for 4 hours)
-    res.setHeader('Content-Type', 'image/svg+xml');
-    res.setHeader('Cache-Control', 'public, max-age=14400');
-    
+    res.setHeader("Content-Type", "image/svg+xml");
+    res.setHeader("Cache-Control", "public, max-age=14400");
+
     return res.status(200).send(svg);
   } catch (error) {
-    console.error('Error generating stats badge:', error);
-    
+    console.error("Error generating stats badge:", error);
+
     // Return error SVG
     const errorSvg = generateCard(
-      generateStatItem('Error', 'Failed to fetch stats', 0, false),
+      generateStatItem("Error", "Failed to fetch stats", 0, false),
       {
-        title: 'GitHub Stats',
+        title: "GitHub Stats",
         width: 495,
         height: 120,
         theme: selectedTheme,
-      }
+      },
     );
-    
-    res.setHeader('Content-Type', 'image/svg+xml');
+
+    res.setHeader("Content-Type", "image/svg+xml");
     return res.status(500).send(errorSvg);
   }
 }

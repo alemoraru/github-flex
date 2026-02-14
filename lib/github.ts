@@ -23,18 +23,24 @@ interface GitHubSearchResponse {
 /**
  * Fetches GitHub user statistics
  */
-export async function fetchGitHubStats(username: string, token?: string): Promise<GitHubStats> {
+export async function fetchGitHubStats(
+  username: string,
+  token?: string,
+): Promise<GitHubStats> {
   const headers: HeadersInit = {
-    'Accept': 'application/vnd.github+json',
+    Accept: "application/vnd.github+json",
   };
 
   if (token) {
-    headers['Authorization'] = `Bearer ${token}`;
+    headers["Authorization"] = `Bearer ${token}`;
   }
 
   try {
     // Fetch user data
-    const userResponse = await fetch(`https://api.github.com/users/${username}`, { headers });
+    const userResponse = await fetch(
+      `https://api.github.com/users/${username}`,
+      { headers },
+    );
     if (!userResponse.ok) {
       throw new Error(`GitHub API error: ${userResponse.status}`);
     }
@@ -42,7 +48,7 @@ export async function fetchGitHubStats(username: string, token?: string): Promis
     // Fetch user repositories
     const reposResponse = await fetch(
       `https://api.github.com/users/${username}/repos?per_page=100&type=owner`,
-      { headers }
+      { headers },
     );
 
     if (!reposResponse.ok) {
@@ -52,16 +58,20 @@ export async function fetchGitHubStats(username: string, token?: string): Promis
     const repos: GitHubRepo[] = await reposResponse.json();
 
     // Calculate total stars
-    const totalStars = repos.reduce((acc, repo) => acc + repo.stargazers_count, 0);
+    const totalStars = repos.reduce(
+      (acc, repo) => acc + repo.stargazers_count,
+      0,
+    );
 
     // Fetch commit count (this is an approximation using search API)
     let totalCommits = 0;
     const commitsResponse = await fetch(
       `https://api.github.com/search/commits?q=author:${username}`,
-      { headers }
+      { headers },
     );
     if (commitsResponse.ok) {
-      const commitsData = await commitsResponse.json() as GitHubSearchResponse;
+      const commitsData =
+        (await commitsResponse.json()) as GitHubSearchResponse;
       totalCommits = commitsData.total_count || 0;
     }
 
@@ -69,10 +79,10 @@ export async function fetchGitHubStats(username: string, token?: string): Promis
     let totalPRs = 0;
     const prsResponse = await fetch(
       `https://api.github.com/search/issues?q=author:${username}+type:pr`,
-      { headers }
+      { headers },
     );
     if (prsResponse.ok) {
-      const prsData = await prsResponse.json() as GitHubSearchResponse;
+      const prsData = (await prsResponse.json()) as GitHubSearchResponse;
       totalPRs = prsData.total_count || 0;
     }
 
@@ -80,20 +90,20 @@ export async function fetchGitHubStats(username: string, token?: string): Promis
     let totalIssues = 0;
     const issuesResponse = await fetch(
       `https://api.github.com/search/issues?q=author:${username}+type:issue`,
-      { headers }
+      { headers },
     );
     if (issuesResponse.ok) {
-      const issuesData = await issuesResponse.json() as GitHubSearchResponse;
+      const issuesData = (await issuesResponse.json()) as GitHubSearchResponse;
       totalIssues = issuesData.total_count || 0;
     }
 
     // Calculate rank based on total stars
-    let rank = 'C';
-    if (totalStars >= 1000) rank = 'S';
-    else if (totalStars >= 500) rank = 'A+';
-    else if (totalStars >= 200) rank = 'A';
-    else if (totalStars >= 100) rank = 'B+';
-    else if (totalStars >= 50) rank = 'B';
+    let rank = "C";
+    if (totalStars >= 1000) rank = "S";
+    else if (totalStars >= 500) rank = "A+";
+    else if (totalStars >= 200) rank = "A";
+    else if (totalStars >= 100) rank = "B+";
+    else if (totalStars >= 50) rank = "B";
 
     return {
       username,
@@ -105,7 +115,7 @@ export async function fetchGitHubStats(username: string, token?: string): Promis
       rank,
     };
   } catch (error) {
-    console.error('Error fetching GitHub stats:', error);
+    console.error("Error fetching GitHub stats:", error);
     throw error;
   }
 }

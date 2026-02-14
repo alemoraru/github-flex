@@ -1,5 +1,5 @@
-import { VercelRequest, VercelResponse } from '@vercel/node';
-import { generateCard, ThemeName, themes, escapeXml } from '../lib/card';
+import { VercelRequest, VercelResponse } from "@vercel/node";
+import { generateCard, ThemeName, themes, escapeXml } from "../lib/card";
 
 interface RepoData {
   name: string;
@@ -19,47 +19,57 @@ interface GitHubRepoResponse {
   open_issues_count: number;
 }
 
-async function fetchRepoStats(owner: string, repo: string, token?: string): Promise<RepoData> {
+async function fetchRepoStats(
+  owner: string,
+  repo: string,
+  token?: string,
+): Promise<RepoData> {
   const headers: HeadersInit = {
-    'Accept': 'application/vnd.github+json',
+    Accept: "application/vnd.github+json",
   };
 
   if (token) {
-    headers['Authorization'] = `Bearer ${token}`;
+    headers["Authorization"] = `Bearer ${token}`;
   }
 
-  const response = await fetch(`https://api.github.com/repos/${owner}/${repo}`, { headers });
+  const response = await fetch(
+    `https://api.github.com/repos/${owner}/${repo}`,
+    { headers },
+  );
 
   if (!response.ok) {
     throw new Error(`GitHub API error: ${response.status}`);
   }
 
-  const data = await response.json() as GitHubRepoResponse;
+  const data = (await response.json()) as GitHubRepoResponse;
 
   return {
     name: data.name,
-    description: data.description || 'No description provided',
+    description: data.description || "No description provided",
     stars: data.stargazers_count,
     forks: data.forks_count,
-    language: data.language || 'Unknown',
+    language: data.language || "Unknown",
     openIssues: data.open_issues_count,
   };
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  const { username, repo, theme = 'default', hide_border } = req.query;
+  const { username, repo, theme = "default", hide_border } = req.query;
 
   // Validate parameters
-  if (!username || typeof username !== 'string') {
-    return res.status(400).json({ error: 'Username is required' });
+  if (!username || typeof username !== "string") {
+    return res.status(400).json({ error: "Username is required" });
   }
 
-  if (!repo || typeof repo !== 'string') {
-    return res.status(400).json({ error: 'Repository name is required' });
+  if (!repo || typeof repo !== "string") {
+    return res.status(400).json({ error: "Repository name is required" });
   }
 
   // Validate theme
-  const selectedTheme = typeof theme === 'string' && theme in themes ? theme as ThemeName : 'default';
+  const selectedTheme =
+    typeof theme === "string" && theme in themes
+      ? (theme as ThemeName)
+      : "default";
 
   try {
     // Get GitHub token from environment variable
@@ -76,7 +86,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const content = `
       <g transform="translate(25, 55)">
         <text class="stat" y="0" style="font-size: 12px; fill: ${colors.text};">
-          ${escapeXml(truncatedDesc)}${repoData.description.length > 60 ? '...' : ''}
+          ${escapeXml(truncatedDesc)}${repoData.description.length > 60 ? "..." : ""}
         </text>
       </g>
 
@@ -116,29 +126,29 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       width: 450,
       height: 210,
       theme: selectedTheme,
-      hideBorder: hide_border === 'true',
+      hideBorder: hide_border === "true",
     });
 
     // Set cache headers (cache for 4 hours)
-    res.setHeader('Content-Type', 'image/svg+xml');
-    res.setHeader('Cache-Control', 'public, max-age=14400');
-    
+    res.setHeader("Content-Type", "image/svg+xml");
+    res.setHeader("Cache-Control", "public, max-age=14400");
+
     return res.status(200).send(svg);
   } catch (error) {
-    console.error('Error generating repo card:', error);
-    
+    console.error("Error generating repo card:", error);
+
     // Return error SVG
     const errorSvg = generateCard(
       `<g transform="translate(25, 60)"><text class="stat">Failed to fetch repository stats</text></g>`,
       {
-        title: 'Repository Stats',
+        title: "Repository Stats",
         width: 450,
         height: 120,
         theme: selectedTheme,
-      }
+      },
     );
-    
-    res.setHeader('Content-Type', 'image/svg+xml');
+
+    res.setHeader("Content-Type", "image/svg+xml");
     return res.status(500).send(errorSvg);
   }
 }
