@@ -1,0 +1,26 @@
+{
+  "name": "github-stats-badges",
+  "version": "1.0.0",
+  "description": "Dynamic GitHub stats badges for your profile README",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "tsc"
+  },
+  "keywords": [
+    "github",
+    "stats",
+    "badges",
+    "vercel"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@vercel/node": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0",
+    "vercel": "^33.0.0"
+  }
+}
