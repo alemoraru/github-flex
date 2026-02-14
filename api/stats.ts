@@ -2,6 +2,14 @@ import { VercelRequest, VercelResponse } from "@vercel/node";
 import { fetchGitHubStats } from "../lib/github";
 import { generateCard, generateStatItem, ThemeName, themes } from "../lib/card";
 
+/**
+ * API handler to generate a GitHub stats badge.
+ * Accepts query parameters:
+ * - username (required): GitHub username
+ * - theme (optional): Card theme (default: "default")
+ * - hide_border (optional): Whether to hide the card border (true/false)
+ * - hide_title (optional): Whether to hide the card title (true/false)
+ */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const { username, theme = "default", hide_border, hide_title } = req.query;
 

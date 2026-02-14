@@ -53,6 +53,14 @@ async function fetchRepoStats(
   };
 }
 
+/**
+ * API handler to generate a GitHub repository stats card.
+ * Accepts query parameters:
+ * - username (required): GitHub username
+ * - repo (required): Repository name
+ * - theme (optional): Card theme (default: "default")
+ * - hide_border (optional): Whether to hide the card border (true/false)
+ */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const { username, repo, theme = "default", hide_border } = req.query;
 

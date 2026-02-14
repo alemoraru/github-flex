@@ -56,7 +56,29 @@ node sandbox/test-languages.js octocat 8
 
 ---
 
-### 3. Test SVG Generation
+### 3. Test Language SVG Generation
+
+Generates language stats SVG files that you can open in a browser:
+
+```bash
+node sandbox/test-languages-svg.js [username] [theme] [count] [exclude]
+```
+
+**Examples:**
+
+```bash
+node sandbox/test-languages-svg.js torvalds dark 8
+node sandbox/test-languages-svg.js octocat tokyonight 5 "HTML,CSS"
+```
+
+**Output:**
+
+- SVG file saved to `sandbox/output-{username}-languages-{theme}.svg`
+- Open the file in any web browser to view the badge
+
+---
+
+### 4. Test SVG Generation
 
 Generates actual SVG files that you can open in a browser:
 

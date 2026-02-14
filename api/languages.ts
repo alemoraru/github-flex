@@ -2,6 +2,16 @@ import { VercelRequest, VercelResponse } from "@vercel/node";
 import { fetchLanguageStats, getTopLanguages } from "../lib/languages";
 import { generateCard, ThemeName, themes, escapeXml } from "../lib/card";
 
+/**
+ * API handler to generate a GitHub languages badge.
+ * Accepts query parameters:
+ * - username (required): GitHub username
+ * - theme (optional): Card theme (default: "default")
+ * - hide_border (optional): Whether to hide the card border (true/false)
+ * - hide_title (optional): Whether to hide the card title (true/false)
+ * - langs_count (optional): Number of top languages to display (default: 5)
+ * - exclude (optional): Comma-separated list of languages to exclude (e.g., "HTML,CSS")
+ */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const {
     username,
@@ -9,6 +19,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     hide_border,
     hide_title,
     langs_count = "5",
+    exclude,
   } = req.query;
 
   // Validate username
@@ -30,8 +41,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // Get GitHub token from environment variable
     const githubToken = process.env.GITHUB_TOKEN;
 
+    // Get excluded languages
+    const excludeParam = typeof exclude === "string" ? exclude : undefined;
+
     // Fetch language stats
-    const stats = await fetchLanguageStats(username, githubToken);
+    const stats = await fetchLanguageStats(username, githubToken, excludeParam);
     const topLanguages = getTopLanguages(stats, langsCount);
 
     if (topLanguages.length === 0) {

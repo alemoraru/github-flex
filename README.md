@@ -29,6 +29,7 @@ good as your code...right?!
 - `username` (required)
 - `theme` - same as above
 - `langs_count` - number (default: 5)
+- `exclude` - comma-separated languages to exclude (e.g., `HTML,CSS`)
 - `hide_border`, `hide_title`
 
 ### `/api/repo`
@@ -58,6 +59,7 @@ pnpm dev
 node sandbox/test-stats.js torvalds
 node sandbox/test-languages.js torvalds 8
 node sandbox/test-svg.js torvalds dark
+node sandbox/test-languages-svg.js torvalds dark 8
 ```
 
 Visit `http://localhost:3000/api/stats?username=torvalds`
