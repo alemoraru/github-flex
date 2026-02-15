@@ -8,14 +8,14 @@
       "maxDuration": 10
     }
   },
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
-      "destination": "/public/index.html"
+      "src": "/",
+      "dest": "/public/index.html"
     },
     {
-      "source": "/og-image.png",
-      "destination": "/public/og-image.png"
+      "src": "/og-image.png",
+      "dest": "/public/og-image.png"
     }
   ],
   "headers": [
