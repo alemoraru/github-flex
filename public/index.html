@@ -554,12 +554,16 @@
 
         <div class="endpoint">
           <h3>/api/stats</h3>
-          <p style="margin-bottom: 10px">Show your GitHub statistics</p>
+          <p style="margin-bottom: 10px">
+            Display your GitHub statistics including stars, commits, PRs,
+            issues, and contributed repositories.
+          </p>
           <div class="param">
             <code>username</code> (required) - Your GitHub username
           </div>
           <div class="param">
-            <code>theme</code> - Color theme (default, dark, radical, etc.)
+            <code>theme</code> - Color theme: default, dark, radical, merko,
+            gruvbox, tokyonight, bubblegum, ocean
           </div>
           <div class="param">
             <code>hide_border</code> - Set to "true" to hide border
@@ -567,37 +571,93 @@
           <div class="param">
             <code>hide_title</code> - Set to "true" to hide title
           </div>
+          <div
+            style="
+              margin-top: 10px;
+              padding: 8px;
+              background: #f7fafc;
+              border-radius: 4px;
+              font-size: 0.9em;
+            "
+          >
+            <strong>Example:</strong>
+            <code style="color: #2d3748"
+              >?username=torvalds&theme=radical&hide_border=true</code
+            >
+          </div>
         </div>
 
         <div class="endpoint">
           <h3>/api/languages</h3>
-          <p style="margin-bottom: 10px">Display your most used languages</p>
+          <p style="margin-bottom: 10px">
+            Show your most used programming languages across all repositories.
+          </p>
           <div class="param">
             <code>username</code> (required) - Your GitHub username
           </div>
-          <div class="param"><code>theme</code> - Color theme</div>
+          <div class="param">
+            <code>theme</code> - Color theme (same as above)
+          </div>
           <div class="param">
             <code>langs_count</code> - Number of languages to show (default: 5)
           </div>
           <div class="param">
-            <code>exclude</code> - Comma-separated languages to exclude
+            <code>exclude</code> - Comma-separated languages to exclude (e.g.,
+            HTML,CSS,Makefile)
+          </div>
+          <div class="param">
+            <code>hide_border</code> - Set to "true" to hide border
+          </div>
+          <div class="param">
+            <code>hide_title</code> - Set to "true" to hide title
+          </div>
+          <div
+            style="
+              margin-top: 10px;
+              padding: 8px;
+              background: #f7fafc;
+              border-radius: 4px;
+              font-size: 0.9em;
+            "
+          >
+            <strong>Example:</strong>
+            <code style="color: #2d3748"
+              >?username=torvalds&langs_count=8&exclude=HTML,CSS</code
+            >
           </div>
         </div>
 
         <div class="endpoint">
           <h3>/api/repo</h3>
           <p style="margin-bottom: 10px">
-            Show stats for a specific repository
+            Display statistics for a specific repository including stars, forks,
+            language, and open issues.
           </p>
           <div class="param">
-            <code>username</code> (required) - Repository owner
+            <code>username</code> (required) - Repository owner's username
           </div>
           <div class="param">
             <code>repo</code> (required) - Repository name
           </div>
-          <div class="param"><code>theme</code> - Color theme</div>
+          <div class="param">
+            <code>theme</code> - Color theme (same as above)
+          </div>
           <div class="param">
             <code>hide_border</code> - Set to "true" to hide border
+          </div>
+          <div
+            style="
+              margin-top: 10px;
+              padding: 8px;
+              background: #f7fafc;
+              border-radius: 4px;
+              font-size: 0.9em;
+            "
+          >
+            <strong>Example:</strong>
+            <code style="color: #2d3748"
+              >?username=torvalds&repo=linux&theme=gruvbox</code
+            >
           </div>
         </div>
       </div>

@@ -20,30 +20,54 @@ Use the following Markdown snippets to add your GitHub stats, languages, or spec
 
 ### `/api/stats`
 
+Display your GitHub statistics including stars, commits, PRs, issues, and contributed repositories.
+
 **Parameters:**
 
-- `username` (required)
-- `theme` - `default`, `dark`, `radical`, `merko`, `gruvbox`, `tokyonight`
-- `hide_border` - `true` or `false`
-- `hide_title` - `true` or `false`
+- `username` (required) - Your GitHub username
+- `theme` (optional) - `default`, `dark`, `radical`, `merko`, `gruvbox`, `tokyonight`, `bubblegum`, `ocean` (default: `default`)
+- `hide_border` (optional) - `true` or `false` (default: `false`)
+- `hide_title` (optional) - `true` or `false` (default: `false`)
+
+**Examples:**
+
+![Stats](https://github-flex.vercel.app/api/stats?username=torvalds&theme=dark)
+![Stats](https://github-flex.vercel.app/api/stats?username=torvalds&theme=radical&hide_border=true)
 
 ### `/api/languages`
 
+Show your most used programming languages across all repositories.
+
 **Parameters:**
 
-- `username` (required)
-- `theme` - same as above
-- `langs_count` - number (default: 5)
-- `exclude` - comma-separated languages to exclude (e.g., `HTML,CSS`)
-- `hide_border`, `hide_title`
+- `username` (required) - Your GitHub username
+- `theme` (optional) - `default`, `dark`, `radical`, `merko`, `gruvbox`, `tokyonight`, `bubblegum`, `ocean` (default: `default`)
+- `langs_count` (optional) - Number of languages to display (default: `5`)
+- `exclude` (optional) - Comma-separated list of languages to exclude (e.g., `HTML,CSS`)
+- `hide_border` (optional) - `true` or `false` (default: `false`)
+- `hide_title` (optional) - `true` or `false` (default: `false`)
+
+**Examples:**
+
+![Languages](https://github-flex.vercel.app/api/languages?username=torvalds&theme=tokyonight)
+![Languages](https://github-flex.vercel.app/api/languages?username=torvalds&langs_count=8)
+![Languages](https://github-flex.vercel.app/api/languages?username=torvalds&exclude=HTML,CSS,Makefile)
 
 ### `/api/repo`
 
+Display statistics for a specific repository including stars, forks, language, and open issues.
+
 **Parameters:**
 
-- `username` (required)
-- `repo` (required)
-- `theme`, `hide_border`
+- `username` (required) - Repository owner's username
+- `repo` (required) - Repository name
+- `theme` (optional) - `default`, `dark`, `radical`, `merko`, `gruvbox`, `tokyonight`, `bubblegum`, `ocean` (default: `default`)
+- `hide_border` (optional) - `true` or `false` (default: `false`)
+
+**Examples:**
+
+![Repo](https://github-flex.vercel.app/api/repo?username=torvalds&repo=linux&theme=gruvbox)
+![Repo](https://github-flex.vercel.app/api/repo?username=facebook&repo=react&hide_border=true)
 
 ## 💻 Local Development
 
@@ -59,8 +83,10 @@ pnpm build
 # Test without Vercel CLI
 node sandbox/test-stats.js torvalds
 node sandbox/test-languages.js torvalds 8
+node sandbox/test-repo.js torvalds linux
 node sandbox/test-svg.js torvalds dark
 node sandbox/test-languages-svg.js torvalds dark 8
+node sandbox/test-repo-svg.js torvalds linux dark
 ```
 
 ## ☁️ Deploy to Vercel
