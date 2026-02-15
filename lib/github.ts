@@ -2,7 +2,7 @@
  * GitHub API utilities for fetching user statistics
  */
 
-import { GitHubStats, GitHubRepo, GitHubSearchResponse } from "./types";
+import { GitHubStats, GitHubRepo, GitHubSearchResponse } from "./types.js";
 
 /**
  * Fetches GitHub user statistics

@@ -2,8 +2,8 @@
  * Card generation utilities for GitHub Flex badges
  */
 
-import { CardOptions, ThemeName } from "./types";
-import { themes } from "./themes";
+import { CardOptions, ThemeName } from "./types.js";
+import { themes } from "./themes.js";
 
 /**
  * Generates an SVG card wrapper
@@ -237,16 +237,4 @@ export function escapeXml(text: string): string {
     .replace(/</g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
-}
-
-/**
- * Generates an icon
- */
-export function generateIcon(iconName: string, color: string): string {
-  const icons: Record<string, string> = {
-    star: `<path fill="${color}" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>`,
-    fork: `<path fill="${color}" d="M6 2a2 2 0 100 4 2 2 0 000-4zM2 4a4 4 0 114.5 3.969V9.5a1.5 1.5 0 003 0V6.969A4.002 4.002 0 0118 4a4 4 0 01-7.5 3.969V12.5a3.5 3.5 0 01-7 0V7.969A4.002 4.002 0 012 4z"/>`,
-  };
-
-  return icons[iconName] || "";
 }

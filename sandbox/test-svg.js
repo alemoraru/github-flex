@@ -6,9 +6,9 @@
  */
 
 import { writeFileSync } from "fs";
-import { fetchGitHubStats } from "../dist/lib/github.js";
-import { generateCard, generateStatItem } from "../dist/lib/card.js";
-import { ThemeName } from "../dist/lib/types.js";
+import { fetchGitHubStats } from "../lib/github.js";
+import { generateCard, generateStatItem } from "../lib/card.js";
+import { ThemeName } from "../lib/types.js";
 
 async function testSVGGeneration() {
   console.log("Testing SVG Card Generation\n");

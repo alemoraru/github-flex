@@ -2,7 +2,7 @@
  * Language statistics utilities for GitHub users
  */
 
-import { LanguageStats, LanguageData, GitHubRepoItem } from "./types";
+import { LanguageStats, LanguageData, GitHubRepoItem } from "./types.js";
 
 /**
  * Fetches language statistics for a GitHub user

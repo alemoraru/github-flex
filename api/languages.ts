@@ -1,8 +1,8 @@
 import { VercelRequest, VercelResponse } from "@vercel/node";
-import { fetchLanguageStats, getTopLanguages } from "../lib/languages";
-import { generateCard, generateLanguageItem } from "../lib/card";
-import { ThemeName } from "../lib/types";
-import { themes } from "../lib/themes";
+import { fetchLanguageStats, getTopLanguages } from "../lib/languages.js";
+import { generateCard, generateLanguageItem } from "../lib/card.js";
+import { ThemeName } from "../lib/types.js";
+import { themes } from "../lib/themes.js";
 
 /**
  * API handler to generate a GitHub languages badge.

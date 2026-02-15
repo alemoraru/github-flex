@@ -2,7 +2,7 @@
  * Theme definitions for GitHub Flex badges
  */
 
-import { Theme, ThemeName } from "./types";
+import { Theme, ThemeName } from "./types.js";
 
 /**
  * Available themes with color configurations

@@ -1,7 +1,7 @@
 import { VercelRequest, VercelResponse } from "@vercel/node";
-import { fetchGitHubStats } from "../lib/github";
-import { generateCard, generateStatItem } from "../lib/card";
-import { ThemeName } from "../lib/types";
+import { fetchGitHubStats } from "../lib/github.js";
+import { generateCard, generateStatItem } from "../lib/card.js";
+import { ThemeName } from "../lib/types.js";
 
 /**
  * API handler to generate a GitHub stats badge.

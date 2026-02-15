@@ -3,7 +3,7 @@
  * Run with: node sandbox/test-stats.js
  */
 
-import { fetchGitHubStats } from "../dist/lib/github.js";
+import { fetchGitHubStats } from "../lib/github.js";
 
 async function testStats() {
   console.log("Testing GitHub Stats Fetcher\n");

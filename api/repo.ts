@@ -1,7 +1,7 @@
 import { VercelRequest, VercelResponse } from "@vercel/node";
-import { generateCard, escapeXml } from "../lib/card";
-import { ThemeName, RepoData, GitHubRepoResponse } from "../lib/types";
-import { themes } from "../lib/themes";
+import { generateCard, escapeXml } from "../lib/card.js";
+import { ThemeName, RepoData, GitHubRepoResponse } from "../lib/types.js";
+import { themes } from "../lib/themes.js";
 
 async function fetchRepoStats(
   owner: string,

@@ -1,6 +1,7 @@
 {
   "name": "github-flex",
-  "version": "1.0.0",
+  "version": "0.1.0",
+  "type": "module",
   "description": "Dynamic GitHub stats visualization as SVG badges - show your GitHub stats, languages, and repository info with customizable themes",
   "main": "index.js",
   "scripts": {
@@ -17,9 +18,18 @@
     "svg",
     "visualization",
     "vercel",
-    "serverless"
+    "serverless",
+    "node",
+    "typescript",
+    "api",
+    "customizable",
+    "themes",
+    "languages",
+    "repositories",
+    "open-source"
   ],
-  "author": "",
+  "author": "Alexandru Moraru",
+  "homepage": "https://github.com/alemoraru/github-flex",
   "license": "MIT",
   "dependencies": {
     "@vercel/node": "^3.0.0"

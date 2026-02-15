@@ -3,7 +3,7 @@
  * Run with: node sandbox/test-languages.js
  */
 
-import { fetchLanguageStats, getTopLanguages } from "../dist/lib/languages.js";
+import { fetchLanguageStats, getTopLanguages } from "../lib/languages.js";
 
 async function testLanguageStats() {
   console.log("Testing Language Stats Fetcher\n");
