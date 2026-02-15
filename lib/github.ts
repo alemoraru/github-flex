@@ -83,11 +83,17 @@ export async function fetchGitHubStats(
 
     // Calculate rank based on total stars
     let rank = "C";
-    if (totalStars >= 1000) rank = "S";
-    else if (totalStars >= 500) rank = "A+";
-    else if (totalStars >= 200) rank = "A";
-    else if (totalStars >= 100) rank = "B+";
-    else if (totalStars >= 50) rank = "B";
+    if (totalStars >= 1000) {
+      rank = "S";
+    } else if (totalStars >= 500) {
+      rank = "A+";
+    } else if (totalStars >= 200) {
+      rank = "A";
+    } else if (totalStars >= 100) {
+      rank = "B+";
+    } else if (totalStars >= 50) {
+      rank = "B";
+    }
 
     return {
       username,

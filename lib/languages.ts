@@ -45,7 +45,9 @@ export async function fetchLanguageStats(
     const languageStats: LanguageStats = {};
 
     for (const repo of repos) {
-      if (repo.fork) continue; // Skip forked repos
+      if (repo.fork) {
+        continue;
+      } // Skip forked repos
 
       // Fetch languages for each repo
       const langResponse = await fetch(repo.languages_url, { headers });
