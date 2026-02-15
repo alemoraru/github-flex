@@ -1,6 +1,7 @@
 import { VercelRequest, VercelResponse } from "@vercel/node";
 import { fetchGitHubStats } from "../lib/github";
-import { generateCard, generateStatItem, ThemeName, themes } from "../lib/card";
+import { generateCard, generateStatItem } from "../lib/card";
+import { ThemeName } from "../lib/types";
 
 /**
  * API handler to generate a GitHub stats badge.
@@ -11,7 +12,12 @@ import { generateCard, generateStatItem, ThemeName, themes } from "../lib/card";
  * - hide_title (optional): Whether to hide the card title (true/false)
  */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  const { username, theme = "default", hide_border, hide_title } = req.query;
+  const {
+    username,
+    theme = ThemeName.Default,
+    hide_border,
+    hide_title,
+  } = req.query;
 
   // Validate username
   if (!username || typeof username !== "string") {
@@ -20,9 +26,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // Validate theme
   const selectedTheme =
-    typeof theme === "string" && theme in themes
+    typeof theme === "string" &&
+    Object.values(ThemeName).includes(theme as ThemeName)
       ? (theme as ThemeName)
-      : "default";
+      : ThemeName.Default;
 
   try {
     // Get GitHub token from environment variable (optional but recommended for higher rate limits)

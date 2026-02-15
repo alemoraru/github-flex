@@ -1,23 +1,7 @@
 import { VercelRequest, VercelResponse } from "@vercel/node";
-import { generateCard, ThemeName, themes, escapeXml } from "../lib/card";
-
-interface RepoData {
-  name: string;
-  description: string;
-  stars: number;
-  forks: number;
-  language: string;
-  openIssues: number;
-}
-
-interface GitHubRepoResponse {
-  name: string;
-  description: string | null;
-  stargazers_count: number;
-  forks_count: number;
-  language: string | null;
-  open_issues_count: number;
-}
+import { generateCard, escapeXml } from "../lib/card";
+import { ThemeName, RepoData, GitHubRepoResponse } from "../lib/types";
+import { themes } from "../lib/themes";
 
 async function fetchRepoStats(
   owner: string,
@@ -62,7 +46,7 @@ async function fetchRepoStats(
  * - hide_border (optional): Whether to hide the card border (true/false)
  */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  const { username, repo, theme = "default", hide_border } = req.query;
+  const { username, repo, theme = ThemeName.Default, hide_border } = req.query;
 
   // Validate parameters
   if (!username || typeof username !== "string") {
@@ -75,9 +59,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // Validate theme
   const selectedTheme =
-    typeof theme === "string" && theme in themes
+    typeof theme === "string" &&
+    Object.values(ThemeName).includes(theme as ThemeName)
       ? (theme as ThemeName)
-      : "default";
+      : ThemeName.Default;
 
   try {
     // Get GitHub token from environment variable

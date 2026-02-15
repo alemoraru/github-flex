@@ -8,13 +8,17 @@
 import { writeFileSync } from "fs";
 import { fetchGitHubStats } from "../dist/lib/github.js";
 import { generateCard, generateStatItem } from "../dist/lib/card.js";
+import { ThemeName } from "../dist/lib/types.js";
 
 async function testSVGGeneration() {
   console.log("Testing SVG Card Generation\n");
   console.log("=".repeat(50));
 
   const username = process.argv[2] || "torvalds";
-  const theme = process.argv[3] || "default";
+  const themeArg = process.argv[3] || "default";
+  const theme = Object.values(ThemeName).includes(themeArg)
+    ? themeArg
+    : ThemeName.Default;
   const token = process.env.GITHUB_TOKEN;
 
   console.log(`\nGenerating stats card for: ${username}`);

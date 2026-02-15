@@ -7,18 +7,19 @@
 
 import { writeFileSync } from "fs";
 import { fetchLanguageStats, getTopLanguages } from "../dist/lib/languages.js";
-import {
-  generateCard,
-  generateLanguageItem,
-  themes,
-} from "../dist/lib/card.js";
+import { generateCard, generateLanguageItem } from "../dist/lib/card.js";
+import { ThemeName } from "../dist/lib/types.js";
+import { themes } from "../dist/lib/themes.js";
 
 async function testLanguagesSVG() {
   console.log("Testing Language Stats SVG Generation\n");
   console.log("=".repeat(50));
 
   const username = process.argv[2] || "torvalds";
-  const theme = process.argv[3] || "default";
+  const themeArg = process.argv[3] || "default";
+  const theme = Object.values(ThemeName).includes(themeArg)
+    ? themeArg
+    : ThemeName.Default;
   const count = parseInt(process.argv[4]) || 5;
   const exclude = process.argv[5] || "";
   const token = process.env.GITHUB_TOKEN;

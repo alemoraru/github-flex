@@ -1,75 +1,9 @@
 /**
- * Color themes for the badges - Playful and vibrant
+ * Card generation utilities for GitHub Flex badges
  */
-export const themes = {
-  default: {
-    bg: "#fffef9",
-    title: "#ff6b6b",
-    text: "#5f6368",
-    icon: "#4ecdc4",
-    border: "#ff6b6b",
-  },
-  dark: {
-    bg: "#1a1a2e",
-    title: "#f4d35e",
-    text: "#e8e8e8",
-    icon: "#95e1d3",
-    border: "#f4d35e",
-  },
-  radical: {
-    bg: "#141321",
-    title: "#ff6bcb",
-    text: "#a9fef7",
-    icon: "#ffd93d",
-    border: "#ff6bcb",
-  },
-  merko: {
-    bg: "#0f1c14",
-    title: "#c1ff72",
-    text: "#68b587",
-    icon: "#ffeb3b",
-    border: "#c1ff72",
-  },
-  gruvbox: {
-    bg: "#282828",
-    title: "#fabd2f",
-    text: "#8ec07c",
-    icon: "#fe8019",
-    border: "#fabd2f",
-  },
-  tokyonight: {
-    bg: "#1a1b27",
-    title: "#70a5fd",
-    text: "#38bdae",
-    icon: "#bf91f3",
-    border: "#70a5fd",
-  },
-  bubblegum: {
-    bg: "#fff0f5",
-    title: "#ff1493",
-    text: "#8b4789",
-    icon: "#ff69b4",
-    border: "#ff69b4",
-  },
-  ocean: {
-    bg: "#e0f7ff",
-    title: "#0077be",
-    text: "#2c5f7c",
-    icon: "#00d4ff",
-    border: "#00a8e8",
-  },
-};
 
-export type ThemeName = keyof typeof themes;
-
-export interface CardOptions {
-  title: string;
-  width?: number;
-  height?: number;
-  theme?: ThemeName;
-  borderRadius?: number;
-  hideBorder?: boolean;
-}
+import { CardOptions, ThemeName } from "./types";
+import { themes } from "./themes";
 
 /**
  * Generates an SVG card wrapper
@@ -79,7 +13,7 @@ export function generateCard(content: string, options: CardOptions): string {
     title,
     width = 500,
     height = 200,
-    theme = "default",
+    theme = ThemeName.Default,
     borderRadius = 4.5,
     hideBorder = false,
   } = options;

@@ -5,6 +5,7 @@
 
 import { writeFileSync } from "fs";
 import { generateCard, generateStatItem } from "../dist/lib/card.js";
+import { ThemeName } from "../dist/lib/types.js";
 
 console.log("Generating mock stats card...\n");
 
@@ -18,7 +19,12 @@ const statItems = [
 ].join("");
 
 // Test with different themes
-const themes = ["default", "dark", "bubblegum", "ocean"];
+const themes = [
+  ThemeName.Default,
+  ThemeName.Dark,
+  ThemeName.Bubblegum,
+  ThemeName.Ocean,
+];
 
 themes.forEach((theme) => {
   const svg = generateCard(statItems, {

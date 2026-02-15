@@ -1,24 +1,8 @@
-export interface GitHubStats {
-  username: string;
-  totalStars: number;
-  totalCommits: number;
-  totalPRs: number;
-  totalIssues: number;
-  contributedTo: number;
-  rank: string;
-}
+/**
+ * GitHub API utilities for fetching user statistics
+ */
 
-export interface GitHubRepo {
-  name: string;
-  stargazers_count: number;
-  forks_count: number;
-}
-
-interface GitHubSearchResponse {
-  total_count: number;
-  incomplete_results: boolean;
-  items: unknown[];
-}
+import { GitHubStats, GitHubRepo, GitHubSearchResponse } from "./types";
 
 /**
  * Fetches GitHub user statistics

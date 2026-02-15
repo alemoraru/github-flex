@@ -1,12 +1,8 @@
-export interface LanguageStats {
-  [language: string]: number;
-}
+/**
+ * Language statistics utilities for GitHub users
+ */
 
-interface GitHubRepoItem {
-  name: string;
-  fork: boolean;
-  languages_url: string;
-}
+import { LanguageStats, LanguageData, GitHubRepoItem } from "./types";
 
 /**
  * Fetches language statistics for a GitHub user
@@ -83,7 +79,7 @@ export async function fetchLanguageStats(
 export function getTopLanguages(
   stats: LanguageStats,
   limit = 5,
-): Array<{ name: string; percent: number; bytes: number }> {
+): LanguageData[] {
   const total = Object.values(stats).reduce((sum, bytes) => sum + bytes, 0);
 
   return Object.entries(stats)

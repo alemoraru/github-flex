@@ -1,11 +1,8 @@
 import { VercelRequest, VercelResponse } from "@vercel/node";
 import { fetchLanguageStats, getTopLanguages } from "../lib/languages";
-import {
-  generateCard,
-  generateLanguageItem,
-  ThemeName,
-  themes,
-} from "../lib/card";
+import { generateCard, generateLanguageItem } from "../lib/card";
+import { ThemeName } from "../lib/types";
+import { themes } from "../lib/themes";
 
 /**
  * API handler to generate a GitHub languages badge.
@@ -20,7 +17,7 @@ import {
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const {
     username,
-    theme = "default",
+    theme = ThemeName.Default,
     hide_border,
     hide_title,
     langs_count = "5",
@@ -34,9 +31,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // Validate theme
   const selectedTheme =
-    typeof theme === "string" && theme in themes
+    typeof theme === "string" &&
+    Object.values(ThemeName).includes(theme as ThemeName)
       ? (theme as ThemeName)
-      : "default";
+      : ThemeName.Default;
   const langsCount = parseInt(
     typeof langs_count === "string" ? langs_count : "5",
     10,
