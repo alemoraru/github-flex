@@ -5,10 +5,12 @@ good as your code...right?!
 
 ## 🚀 Quick Start
 
+Use the following Markdown snippets to add your GitHub stats, languages, or specific repo info to your profile README:
+
 ```markdown
-![Stats](https://your-app.vercel.app/api/stats?username=YOUR_USERNAME&theme=dark)
-![Languages](https://your-app.vercel.app/api/languages?username=YOUR_USERNAME)
-![Repo](https://your-app.vercel.app/api/repo?username=OWNER&repo=REPO_NAME)
+![Stats](https://github-flex.vercel.app/api/stats?username=YOUR_USERNAME&theme=dark)
+![Languages](https://github-flex.vercel.app/api/languages?username=YOUR_USERNAME)
+![Repo](https://github-flex.vercel.app/api/repo?username=OWNER&repo=REPO_NAME)
 ```
 
 ## 🔌 Available Endpoints
@@ -52,8 +54,7 @@ pnpm build
 # or: npm run build
 
 # Run with Vercel CLI
-pnpm dev
-# or: npm run dev
+vercel dev
 
 # Test without Vercel CLI
 node sandbox/test-stats.js torvalds
@@ -61,8 +62,6 @@ node sandbox/test-languages.js torvalds 8
 node sandbox/test-svg.js torvalds dark
 node sandbox/test-languages-svg.js torvalds dark 8
 ```
-
-Visit `http://localhost:3000/api/stats?username=torvalds`
 
 ## ☁️ Deploy to Vercel
 
