@@ -13,6 +13,9 @@ Use the following Markdown snippets to add your GitHub stats, languages, or spec
 ![Repo](https://github-flex.vercel.app/api/repo?username=OWNER&repo=REPO_NAME)
 ```
 
+> For a detailed example, check the paramters section below. Alternatively, you can also check the
+> website to see the available themes and options: https://github-flex.vercel.app
+
 ## 🔌 Available Endpoints
 
 ### `/api/stats`
@@ -53,9 +56,6 @@ pnpm install
 pnpm build
 # or: npm run build
 
-# Run with Vercel CLI
-vercel dev
-
 # Test without Vercel CLI
 node sandbox/test-stats.js torvalds
 node sandbox/test-languages.js torvalds 8
@@ -68,6 +68,23 @@ node sandbox/test-languages-svg.js torvalds dark 8
 1. Fork this repo
 2. Connect to [Vercel](https://vercel.com)
 3. (Optional) Add `GITHUB_TOKEN` env variable for higher rate limits
+
+## 💬 Feedback & Contributions
+
+Got suggestions, issues, or ideas for improvement? Feel free to open an issue or submit a pull request.
+Contributions are always welcome!
+
+## 💎 Code Quality & Guidelines
+
+In order to maintain a high-quality codebase, please adhere to the following guidelines when contributing:
+
+- Follow the existing code style and conventions used in the project:
+    - Adhere to `prettier` formatting rules for consistent code style. You can run `pnpm run format:check` to check for
+      formatting issues and `pnpm run format:fix` to automatically fix them.
+    - Follow `eslint` rules to ensure code quality and catch potential issues. You can run `pnpm run lint:check` to
+      check for linting issues and `pnpm run lint:fix` to automatically fix them.
+- Write clear and concise commit messages that describe the changes made.
+- Fill in the PR template with the actual changes and relevant information when submitting a pull request.
 
 ## 📜 License
 
