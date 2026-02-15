@@ -35,8 +35,8 @@ async function testSVGGeneration() {
 
     const svg = generateCard(statItems, {
       title: `${username}'s GitHub Stats`,
-      width: 495,
-      height: 195,
+      width: 500,
+      height: 240,
       theme: theme,
       hideBorder: false,
     });

@@ -40,11 +40,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       generateStatItem("Total Repos", stats.contributedTo.toLocaleString(), 4),
     ].join("");
 
-    // Generate the card
+    // Generate the card with adjusted dimensions for 2-column layout
     const svg = generateCard(statItems, {
       title: hide_title === "true" ? "" : `${username}'s GitHub Stats`,
-      width: 495,
-      height: 195,
+      width: 500,
+      height: 240,
       theme: selectedTheme,
       hideBorder: hide_border === "true",
     });

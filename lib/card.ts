@@ -1,34 +1,34 @@
 /**
- * Color themes for the badges
+ * Color themes for the badges - Playful and vibrant
  */
 export const themes = {
   default: {
-    bg: "#ffffff",
-    title: "#2f80ed",
-    text: "#434d58",
-    icon: "#4c71f2",
-    border: "#e4e2e2",
+    bg: "#fffef9",
+    title: "#ff6b6b",
+    text: "#5f6368",
+    icon: "#4ecdc4",
+    border: "#ff6b6b",
   },
   dark: {
-    bg: "#151515",
-    title: "#fff",
-    text: "#9f9f9f",
-    icon: "#79ff97",
-    border: "#404040",
+    bg: "#1a1a2e",
+    title: "#f4d35e",
+    text: "#e8e8e8",
+    icon: "#95e1d3",
+    border: "#f4d35e",
   },
   radical: {
     bg: "#141321",
-    title: "#fe428e",
+    title: "#ff6bcb",
     text: "#a9fef7",
-    icon: "#f8d847",
-    border: "#fe428e",
+    icon: "#ffd93d",
+    border: "#ff6bcb",
   },
   merko: {
-    bg: "#0a0f0d",
-    title: "#abd200",
+    bg: "#0f1c14",
+    title: "#c1ff72",
     text: "#68b587",
-    icon: "#b7d364",
-    border: "#abd200",
+    icon: "#ffeb3b",
+    border: "#c1ff72",
   },
   gruvbox: {
     bg: "#282828",
@@ -43,6 +43,20 @@ export const themes = {
     text: "#38bdae",
     icon: "#bf91f3",
     border: "#70a5fd",
+  },
+  bubblegum: {
+    bg: "#fff0f5",
+    title: "#ff1493",
+    text: "#8b4789",
+    icon: "#ff69b4",
+    border: "#ff69b4",
+  },
+  ocean: {
+    bg: "#e0f7ff",
+    title: "#0077be",
+    text: "#2c5f7c",
+    icon: "#00d4ff",
+    border: "#00a8e8",
   },
 };
 
@@ -71,7 +85,14 @@ export function generateCard(content: string, options: CardOptions): string {
   } = options;
 
   const colors = themes[theme];
-  const border = hideBorder ? "" : `stroke="${colors.border}" stroke-width="1"`;
+
+  // Hand-drawn sketch effect using SVG filter
+  const sketchFilter = `
+    <filter id="sketch">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  `;
 
   return `
     <svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"
@@ -79,30 +100,85 @@ export function generateCard(content: string, options: CardOptions): string {
       <title>${escapeXml(title)}</title>
       <defs>
         <style>
-          .header { font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${colors.title}; }
-          .stat { font: 400 14px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${colors.text}; }
-          .stagger { opacity: 0; animation: fadeInAnimation 0.3s ease-in-out forwards; }
+          @import url('https://fonts.googleapis.com/css2?family=Indie+Flower&amp;family=Permanent+Marker&amp;display=swap');
+
+          .header {
+            font: 700 22px 'Permanent Marker', 'Comic Sans MS', cursive;
+            fill: ${colors.title};
+          }
+          .stat {
+            font: 400 14px 'Indie Flower', 'Comic Sans MS', cursive;
+            fill: ${colors.text};
+          }
+          .stat-label {
+            font: 400 13px 'Indie Flower', 'Comic Sans MS', cursive;
+            fill: ${colors.text};
+          }
+          .stat-value {
+            font: 700 16px 'Indie Flower', 'Comic Sans MS', cursive;
+            fill: ${colors.title};
+          }
+          .stagger {
+            opacity: 0;
+            animation: fadeInAnimation 0.4s ease-in-out forwards;
+          }
           @keyframes fadeInAnimation {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from {
+              opacity: 0;
+              transform: translateY(-5px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
           }
         </style>
+        ${sketchFilter}
       </defs>
-      
-      <rect x="0.5" y="0.5" rx="${borderRadius}" height="99%" width="99%" 
-            fill="${colors.bg}" ${border}/>
 
-      <g transform="translate(25, 35)">
+      <!-- Hand-drawn style background -->
+      ${
+        hideBorder
+          ? `<rect x="0" y="0" width="100%" height="100%" fill="${colors.bg}" rx="${borderRadius}"/>`
+          : `
+      <path d="M ${borderRadius} 1
+               L ${width - borderRadius} 1
+               Q ${width - 2} 1 ${width - 2} ${borderRadius}
+               L ${width - 2} ${height - borderRadius}
+               Q ${width - 1} ${height - 2} ${width - borderRadius} ${height - 2}
+               L ${borderRadius} ${height - 2}
+               Q 2 ${height - 1} 2 ${height - borderRadius}
+               L 2 ${borderRadius}
+               Q 1 2 ${borderRadius} 1 Z"
+            fill="${colors.bg}"
+            stroke="${colors.border}"
+            stroke-width="2.5"
+            filter="url(#sketch)"/>
+      `
+      }
+
+      <!-- Title with playful rotation -->
+      <g transform="translate(25, 30) rotate(-1)">
         <text class="header" y="0">${escapeXml(title)}</text>
+        <!-- Underline doodle -->
+        <path d="M 0 8 Q 50 10, 100 8 T 200 8"
+              stroke="${colors.title}"
+              stroke-width="2"
+              fill="none"
+              opacity="0.5"/>
       </g>
-      
-      ${content}
+
+      <!-- Stats container -->
+      <g>
+        ${content}
+      </g>
     </svg>
   `;
 }
 
 /**
- * Generates a stat item for the card
+ * Generates a stat item for the card with a playful card-style layout
+ * FIXED VERSION - Nested transforms properly
  */
 export function generateStatItem(
   label: string,
@@ -110,15 +186,48 @@ export function generateStatItem(
   index: number,
   bold = true,
 ): string {
-  const yOffset = 60 + index * 25;
-  const valueWeight = bold ? "600" : "400";
+  // Arrange stats in a 2-column grid layout with playful rotations
+  const col = index % 2;
+  const row = Math.floor(index / 2);
+
+  const xOffset = 20 + col * 240;
+  const yOffset = 65 + row * 60;
+
+  // Playful rotations alternating between slight angles
+  const rotations = [-1.5, 1.2, 0.8, -1, 1.5];
+  const rotation = rotations[index % rotations.length];
+
+  // Decorative shapes/doodles for visual interest
+  const doodles = [
+    `<circle cx="10" cy="10" r="3" opacity="0.3"/>`,
+    `<path d="M 8 10 L 12 10 M 10 8 L 10 12" stroke-width="1.5" opacity="0.3"/>`,
+    `<rect x="8" y="8" width="4" height="4" fill="none" stroke-width="1.5" opacity="0.3"/>`,
+    `<polygon points="10,7 12,11 8,11" opacity="0.3"/>`,
+    `<path d="M 9 8 Q 10 10, 11 8" stroke-width="1.5" fill="none" opacity="0.3"/>`,
+  ];
 
   return `
-    <g class="stagger" style="animation-delay: ${index * 150}ms" transform="translate(25, ${yOffset})">
-      <text class="stat" y="0">
-        <tspan>${label}:</tspan>
-        <tspan font-weight="${valueWeight}" x="160">${value}</tspan>
-      </text>
+    <g class="stagger" style="animation-delay: ${index * 100}ms">
+      <g transform="translate(${xOffset}, ${yOffset}) rotate(${rotation})">
+        <!-- Stat card background with hand-drawn feel -->
+        <rect x="0" y="0" width="220" height="45" rx="8" ry="8"
+              fill="rgba(255,255,255,0.05)"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-dasharray="3,3"
+              opacity="0.4"/>
+
+        <!-- Decorative doodle -->
+        <g opacity="0.5" fill="currentColor" stroke="currentColor">
+          ${doodles[index % doodles.length]}
+        </g>
+
+        <!-- Stat label -->
+        <text class="stat-label" x="20" y="20">${escapeXml(label)}</text>
+
+        <!-- Stat value -->
+        <text class="stat-value" x="20" y="36">${escapeXml(String(value))}</text>
+      </g>
     </g>
   `;
 }

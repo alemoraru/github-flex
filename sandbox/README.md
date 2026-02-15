@@ -95,17 +95,35 @@ node sandbox/test-svg.js octocat tokyonight
 
 **Available themes:**
 
-- `default` - Clean white theme
-- `dark` - Dark mode friendly
-- `radical` - Pink and cyan
+- `default` - Warm playful theme with hand-written feel
+- `dark` - Dark mode with vibrant accents
+- `radical` - Pink and cyan cyberpunk
 - `merko` - Green terminal vibes
 - `gruvbox` - Retro warm colors
 - `tokyonight` - Cyberpunk aesthetics
+- `bubblegum` - Pink and purple playful
+- `ocean` - Blue aquatic theme
 
 **Output:**
 
 - SVG file saved to `sandbox/output-{username}-{theme}.svg`
 - Open the file in any web browser to view the badge
+
+---
+
+### 5. Test Mock Stats SVG (No API Required)
+
+Generates stats SVG files with mock data (useful when GitHub API is rate-limited):
+
+```bash
+node sandbox/test-stats-mock.js
+```
+
+**Output:**
+
+- Generates SVG files for all themes with mock data
+- No GitHub API calls required
+- Perfect for testing styling changes
 
 ---
 
@@ -133,10 +151,6 @@ Or create a `.env` file in the project root:
 ```
 GITHUB_TOKEN=your_token_here
 ```
-
-### Module type errors
-
-If you get ES module errors, ensure your `package.json` has `"type": "module"` or rename scripts to `.mjs`.
 
 ---
 
