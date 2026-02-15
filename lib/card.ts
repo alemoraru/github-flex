@@ -191,7 +191,7 @@ export function generateStatItem(
   const row = Math.floor(index / 2);
 
   const xOffset = 20 + col * 240;
-  const yOffset = 65 + row * 60;
+  const yOffset = 55 + row * 60;
 
   // Playful rotations alternating between slight angles
   const rotations = [-1.5, 1.2, 0.8, -1, 1.5];
@@ -233,13 +233,58 @@ export function generateStatItem(
 }
 
 /**
+ * Generates a language stat item with playful card styling
+ */
+export function generateLanguageItem(
+  name: string,
+  percent: number,
+  index: number,
+  color: string,
+  borderColor: string,
+): string {
+  const yOffset = 55 + index * 50;
+  const barWidth = (percent / 100) * 360;
+
+  return `
+    <g class="stagger" style="animation-delay: ${index * 100}ms">
+      <g transform="translate(20, ${yOffset})">
+        <!-- Language card background -->
+        <rect x="0" y="0" width="410" height="40" rx="8" ry="8"
+              fill="rgba(255,255,255,0.03)"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-dasharray="3,3"
+              opacity="0.3"/>
+
+        <!-- Language name and percentage -->
+        <text class="stat-label" x="15" y="16">${escapeXml(name)}</text>
+        <text class="stat-value" x="385" y="16" text-anchor="end">${percent.toFixed(1)}%</text>
+
+        <!-- Progress bar background -->
+        <rect x="15" y="22" width="380" height="10" rx="5" ry="5"
+              fill="none"
+              stroke="${borderColor}"
+              stroke-width="1"
+              opacity="0.3"/>
+
+        <!-- Progress bar fill with sketch effect -->
+        <rect x="15" y="22" width="${barWidth}" height="10" rx="5" ry="5"
+              fill="${color}"
+              opacity="0.8"
+              filter="url(#sketch)"/>
+      </g>
+    </g>
+  `;
+}
+
+/**
  * Escapes text for safe use in SVG
  */
 export function escapeXml(text: string): string {
   return text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
+    .replace(/</g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&apos;");
 }

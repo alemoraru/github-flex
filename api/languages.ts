@@ -1,6 +1,11 @@
 import { VercelRequest, VercelResponse } from "@vercel/node";
 import { fetchLanguageStats, getTopLanguages } from "../lib/languages";
-import { generateCard, ThemeName, themes, escapeXml } from "../lib/card";
+import {
+  generateCard,
+  generateLanguageItem,
+  ThemeName,
+  themes,
+} from "../lib/card";
 
 /**
  * API handler to generate a GitHub languages badge.
@@ -55,28 +60,24 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // Get theme colors
     const colors = themes[selectedTheme];
 
-    // Generate language bars
-    const languageBars = topLanguages
-      .map((lang, index) => {
-        const yOffset = 60 + index * 40;
-        const barWidth = (lang.percent / 100) * 300;
-
-        return `
-        <g class="stagger" style="animation-delay: ${index * 150}ms" transform="translate(25, ${yOffset})">
-          <text class="stat" y="0">${escapeXml(lang.name)}</text>
-          <text class="stat" x="380" y="0">${lang.percent.toFixed(1)}%</text>
-          <rect x="0" y="5" width="300" height="8" fill="${colors.border}" rx="4"/>
-          <rect x="0" y="5" width="${barWidth}" height="8" fill="${colors.icon}" rx="4"/>
-        </g>
-      `;
-      })
+    // Generate language items with playful card styling
+    const languageItems = topLanguages
+      .map((lang, index) =>
+        generateLanguageItem(
+          lang.name,
+          lang.percent,
+          index,
+          colors.icon,
+          colors.border,
+        ),
+      )
       .join("");
 
-    // Calculate card height based on number of languages
-    const cardHeight = 100 + topLanguages.length * 40;
+    // Calculate card height based on number of languages (adjusted for new layout)
+    const cardHeight = 90 + topLanguages.length * 50;
 
     // Generate the card
-    const svg = generateCard(languageBars, {
+    const svg = generateCard(languageItems, {
       title: hide_title === "true" ? "" : "Most Used Languages",
       width: 450,
       height: cardHeight,
